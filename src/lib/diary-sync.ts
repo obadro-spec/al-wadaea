@@ -45,7 +45,7 @@ function describe(found: { id: string; url: string } | null, now: number): Diary
       sourceUrl: SOURCE_URL,
       asOf: AS_OF,
       status: "current",
-      headline: "آخر جدول نسب هو المعتمد. الفحص التالي بعد 6 ساعات.",
+      headline: "اعتُمدت بطاقة الإنماء وعز 3 ديسمبر، مع بطاقات 5 نوفمبر لميم والجزيرة وSTC.",
     };
   }
   return {
@@ -78,7 +78,7 @@ async function findLatestBoard(): Promise<{ id: string; url: string } | null> {
       for (const id of ids) if (!unique.includes(id)) unique.push(id);
       for (const id of unique.slice(0, 6)) {
         const text = await readTweet(id);
-        if (text?.includes("نسب الودائع")) {
+        if (text && isRateCard(text)) {
           return { id, url: `https://x.com/Diary24H/status/${id}` };
         }
       }
@@ -89,6 +89,11 @@ async function findLatestBoard(): Promise<{ id: string; url: string } | null> {
   const known = await readTweet(KNOWN_ID);
   if (!known) return null;
   return { id: KNOWN_ID, url: SOURCE_URL };
+}
+
+function isRateCard(text: string): boolean {
+  if (text.includes("نسب الودائع")) return true;
+  return text.includes("تحديث") && /وديعة|عوائد|نماء|مرابحة|نقاء|وكالة/.test(text);
 }
 
 async function readTweet(id: string): Promise<string | null> {
