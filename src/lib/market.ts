@@ -1,5 +1,5 @@
-/** Rates from @Diary24H «نسب الودائع الشرعية» 31 Oct 2026.
- *  https://x.com/Diary24H/status/2116532015793369588
+/** Rates from @Diary24H. Board 31 Oct 2026, Meem/Jazira/STC 5 Nov, Alinma and Izz 3 Dec 2026.
+ *  Latest card: https://x.com/Diary24H/status/2128461901164118104
  *  Confirm in the bank app the morning you subscribe.
  */
 
@@ -20,20 +20,27 @@ export type Offer = {
   ease: number;
 };
 
-export const AS_OF = "2026-10-31";
-export const SOURCE_URL = "https://x.com/Diary24H/status/2116532015793369588";
+const BOARD = "2026-10-31";
+const BOARD_URL = "https://x.com/Diary24H/status/2116532015793369588";
 
-function rows(
-  base: Omit<Offer, "id" | "tenorMonths" | "rate" | "sourceUrl" | "asOf">,
-  rates: Record<number, number>,
-): Offer[] {
+/** Newest transcribed card. The header uses this date. */
+export const AS_OF = "2026-12-03";
+export const SOURCE_URL = "https://x.com/Diary24H/status/2128461901164118104";
+
+type RowBase = Omit<Offer, "id" | "tenorMonths" | "rate" | "asOf" | "sourceUrl"> & {
+  asOf?: string;
+  sourceUrl?: string;
+};
+
+function rows(base: RowBase, rates: Record<number, number>): Offer[] {
+  const { asOf = BOARD, sourceUrl = BOARD_URL, ...rest } = base;
   return Object.entries(rates).map(([tenor, rate]) => ({
-    ...base,
-    asOf: AS_OF,
-    id: `${base.bank}-${base.product}-${base.min}-${tenor}`,
+    ...rest,
+    asOf,
+    sourceUrl,
+    id: `${rest.bank}-${rest.product}-${rest.min}-${tenor}`,
     tenorMonths: Number(tenor),
     rate,
-    sourceUrl: SOURCE_URL,
   }));
 }
 
@@ -151,8 +158,10 @@ export const OFFERS: Offer[] = [
       min: 50_000,
       max: 199_999.99,
       ease: 2,
+      asOf: "2026-12-03",
+      sourceUrl: "https://x.com/Diary24H/status/2128461901164118104",
     },
-    { 3: 5.42, 6: 5.99, 9: 5.78, 12: 5.56, 24: 5.49, 36: 5.53 },
+    { 3: 5.77, 6: 6.06, 9: 6.22, 12: 5.98, 24: 5.69, 36: 5.69 },
   ),
   ...rows(
     {
@@ -163,8 +172,10 @@ export const OFFERS: Offer[] = [
       min: 200_000,
       max: 5_000_000,
       ease: 2,
+      asOf: "2026-12-03",
+      sourceUrl: "https://x.com/Diary24H/status/2128461901164118104",
     },
-    { 1: 4.91, 2: 5.27, 3: 5.46, 6: 5.99, 9: 5.78, 12: 5.56, 24: 5.49, 36: 5.53 },
+    { 1: 5.82, 2: 5.79, 3: 5.77, 6: 6.06, 9: 6.22, 12: 5.98, 24: 5.69, 36: 5.69 },
   ),
   ...rows(
     {
@@ -175,8 +186,10 @@ export const OFFERS: Offer[] = [
       min: 1_000,
       max: 49_999.99,
       ease: 1,
+      asOf: "2026-12-03",
+      sourceUrl: "https://x.com/Diary24H/status/2128461901164118104",
     },
-    { 3: 5.2, 6: 5.75, 9: 5.54, 12: 5.34, 24: 5.27, 36: 5.31 },
+    { 3: 5.53, 6: 5.81, 9: 5.97, 12: 5.73, 24: 5.46, 36: 5.46 },
   ),
   ...rows(
     {
@@ -187,8 +200,10 @@ export const OFFERS: Offer[] = [
       min: 50_000,
       max: 199_999.99,
       ease: 1,
+      asOf: "2026-12-03",
+      sourceUrl: "https://x.com/Diary24H/status/2128461901164118104",
     },
-    { 3: 5.42, 6: 5.99, 9: 5.78, 12: 5.56, 24: 5.49, 36: 5.53 },
+    { 3: 5.53, 6: 5.81, 9: 5.97, 12: 5.73, 24: 5.46, 36: 5.46 },
   ),
   ...rows(
     {
@@ -199,8 +214,10 @@ export const OFFERS: Offer[] = [
       min: 200_000,
       max: 5_000_000,
       ease: 1,
+      asOf: "2026-12-03",
+      sourceUrl: "https://x.com/Diary24H/status/2128461901164118104",
     },
-    { 1: 4.91, 2: 5.27, 3: 5.46, 6: 5.99, 9: 5.78, 12: 5.56, 24: 5.49, 36: 5.53 },
+    { 3: 5.53, 6: 5.81, 9: 5.97, 12: 5.73, 24: 5.46, 36: 5.46 },
   ),
   ...rows(
     {
@@ -291,8 +308,10 @@ export const OFFERS: Offer[] = [
       min: 25_000,
       max: Number.POSITIVE_INFINITY,
       ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118191579257336251",
     },
-    { 1: 4.64, 3: 4.97, 6: 4.92, 12: 4.98 },
+    { 1: 4.64, 3: 4.93, 6: 5.07, 12: 5.14 },
   ),
   ...rows(
     {
@@ -303,8 +322,10 @@ export const OFFERS: Offer[] = [
       min: 25_000,
       max: 200_000,
       ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118184028972917185",
     },
-    { 1: 4.28, 3: 5.13, 6: 5.66, 12: 5.48 },
+    { 1: 4.48, 3: 5.09, 6: 6.12, 12: 5.26 },
   ),
   ...rows(
     {
@@ -313,10 +334,40 @@ export const OFFERS: Offer[] = [
       zakat: "customer",
       channel: "تطبيق",
       min: 200_001,
+      max: 1_000_000,
+      ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118184028972917185",
+    },
+    { 1: 4.53, 3: 5.14, 6: 6.17, 12: 5.68 },
+  ),
+  ...rows(
+    {
+      bank: "ميم",
+      product: "مرابحة",
+      zakat: "customer",
+      channel: "تطبيق",
+      min: 1_000_001,
       max: 5_000_000,
       ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118184028972917185",
     },
-    { 1: 4.33, 3: 5.18, 6: 5.71, 12: 5.53 },
+    { 1: 4.58, 3: 5.14, 6: 6.17, 12: 5.7 },
+  ),
+  ...rows(
+    {
+      bank: "ميم",
+      product: "مرابحة",
+      zakat: "customer",
+      channel: "تطبيق",
+      min: 5_000_001,
+      max: 100_000_000,
+      ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118184028972917185",
+    },
+    { 1: 4.68, 3: 5.19, 6: 6.22, 12: 5.73 },
   ),
   ...rows(
     {
@@ -387,8 +438,10 @@ export const OFFERS: Offer[] = [
       min: 40_000,
       max: 249_999,
       ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118176487195230327",
     },
-    { 2: 4.44, 3: 4.49, 4: 5.3, 5: 5.01, 6: 4.67 },
+    { 1: 4.42, 2: 4.56, 3: 4.7, 6: 5.47, 9: 5.27, 12: 5.02 },
   ),
   ...rows(
     {
@@ -399,8 +452,24 @@ export const OFFERS: Offer[] = [
       min: 250_000,
       max: 500_000,
       ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118176487195230327",
     },
-    { 2: 4.54, 3: 4.59, 4: 5.4, 5: 5.11, 6: 4.77 },
+    { 1: 4.52, 2: 4.66, 3: 4.8, 6: 5.57, 9: 5.37, 12: 5.12 },
+  ),
+  ...rows(
+    {
+      bank: "الجزيرة",
+      product: "نقاء",
+      zakat: "customer",
+      channel: "تطبيق",
+      min: 500_001,
+      max: 5_000_000,
+      ease: 1,
+      asOf: "2026-11-05",
+      sourceUrl: "https://x.com/Diary24H/status/2118176487195230327",
+    },
+    { 1: 4.57, 2: 4.71, 3: 4.85, 6: 5.67, 9: 5.42, 12: 5.17 },
   ),
   ...rows(
     {
